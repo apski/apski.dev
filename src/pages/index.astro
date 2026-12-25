@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Panel from '../components/Panel.astro';
-import PostList from '../components/PostList.astro';
+import PostCards from '../components/PostCards.astro';
 import Projects from '../components/Projects.astro';
 import hero from '../images/seoul.jpg';
 import { getPosts } from '../posts';
@@ -17,6 +17,6 @@ const posts = (await getPosts()).slice(0, 5);
         : <a class="button" href="/rss.xml">Follow by RSS</a>}
     </div>
   </Panel>
-  {posts.length > 0 && <PostList posts={posts} />}
+  {posts.length > 0 && <PostCards posts={posts} />}
   <Projects />
 </Base>

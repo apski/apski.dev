@@ -37,14 +37,24 @@ time, .faded { color: var(--faded); }
 .button:hover, .button.ghost { background: #0006; color: #fff; }
 .button.ghost:hover { background: #fff; color: #000; }
 
-.posts { list-style: none; margin: 0; padding: 2rem var(--gutter) 5rem; }
-.posts li { position: relative; display: grid; grid-template-columns: 14rem 1fr; padding: 2rem 0; border-top: 1px solid var(--line); }
-.posts li:first-child { border-top: 0; }
-.posts a { font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.12; text-decoration: none; }
-.posts a::after { content: ''; position: absolute; inset: 0; }
-.posts li:hover a { text-decoration: underline; }
-.posts p { margin: 0.6rem 0 0; color: var(--faded); max-width: 38rem; }
-.posts time { padding-top: 0.6rem; }
+/* Latest post fills the row; the rest sit in a grid under it. */
+.cards { list-style: none; margin: 0; padding: 3rem var(--gutter) 5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 3rem 1.5rem; }
+.card { position: relative; }
+.card-photo { overflow: hidden; aspect-ratio: 3 / 2; border-radius: 2px; background: #111; }
+.card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.card:hover img { transform: scale(1.03); }
+.card h2 { font-size: 1.75rem; margin-top: 1.25rem; }
+.card a { text-decoration: none; }
+.card a::after { content: ''; position: absolute; inset: 0; }
+.card:hover a { text-decoration: underline; }
+.card p { margin: 0.6rem 0; color: var(--faded); }
+.card time { font-size: 1rem; }
+@media (min-width: 60rem) {
+  .card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; align-items: end; }
+  .card:first-child .card-photo { aspect-ratio: 16 / 9; }
+  .card:first-child h2 { font-size: clamp(2.5rem, 4.4vw, 4rem); }
+  .card:first-child p { font-size: 1.25rem; margin: 1rem 0; }
+}
 
 .prose { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 2rem; }
 .prose h2 { font-size: 2rem; margin: 3.5rem 0 1rem; }
@@ -52,6 +62,7 @@ time, .faded { color: var(--faded); }
 .prose img, .prose video, .prose iframe { display: block; width: 100%; height: auto; margin: 2.5rem 0; }
 .prose iframe { aspect-ratio: 16 / 9; border: 0; }
 .prose blockquote { margin: 2rem 0; font-size: 1.5rem; line-height: 1.35; }
+.prose cite { font-size: 1rem; font-style: normal; color: var(--faded); }
 .prose pre { padding: 1.25rem; overflow-x: auto; font-size: 0.875rem; line-height: 1.55; border: 1px solid var(--line); }
 .prose code { font-size: 0.875em; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
@@ -60,10 +71,9 @@ time, .faded { color: var(--faded); }
 .site-footer span { margin-left: auto; }
 
 @media (max-width: 45rem) {
-  .posts li { grid-template-columns: 1fr; }
-  .posts time { padding: 0 0 0.4rem; }
   .site-footer span { margin-left: 0; width: 100%; }
 }
+@media (prefers-reduced-motion: reduce) { .card img { transition: none; } .card:hover img { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .settle img { animation: settle 2.4s cubic-bezier(0.16, 1, 0.3, 1); }
   @keyframes settle { from { transform: scale(1.08); opacity: 0; } }

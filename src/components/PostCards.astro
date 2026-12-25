@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Date from './Date.astro';
+import fallback from '../images/seoul.jpg';
+interface Props { posts: CollectionEntry<'blog'>[] }
+---
+<ul class="cards">
+  {Astro.props.posts.map(({ id, data }, i) => (
+    <li class="card">
+      <div class="card-photo">
+        <Picture src={data.cover ?? fallback} alt="" formats={['avif']} fallbackFormat="jpg" quality={50}
+          widths={[480, 960, 1600]} sizes={i === 0 ? '(max-width: 60rem) 100vw, 60vw' : '(max-width: 45rem) 100vw, 33vw'} />
+      </div>
+      <div class="card-text">
+        <h2><a href={`/blog/${id}/`}>{data.title}</a></h2>
+        <p>{data.description}</p>
+        <Date date={data.date} />
+      </div>
+    </li>
+  ))}
+</ul>

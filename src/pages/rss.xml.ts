@@ -8,8 +8,8 @@ export async function GET(context: APIContext) {
     title: TITLE,
     description: DESCRIPTION,
     site: context.site!,
-    items: (await getPosts()).map(({ id, data }) => ({
-      title: data.title, description: data.description, pubDate: data.date, link: `/blog/${id}/`,
+    items: (await getPosts()).map(({ id, data, rendered }) => ({
+      title: data.title, description: data.description, pubDate: data.date, link: `/blog/${id}/`, content: rendered?.html,
     })),
   });
 }

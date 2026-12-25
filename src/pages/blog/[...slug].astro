@@ -14,7 +14,8 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const editUrl = `https://github.com/apski/apski.dev/edit/main/${post.filePath}`;
 ---
-<Base title={post.data.title} description={post.data.description} type="article" image={post.data.cover}>
+<Base title={post.data.title} description={post.data.description} type="article" image={post.data.cover}
+  published={post.data.date} markdown={`/blog/${post.id}.md`}>
   <article>
     <Panel image={post.data.cover ?? fallback} first short>
       <h1>{post.data.title}</h1>
