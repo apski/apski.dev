@@ -24,17 +24,23 @@ const { image, video, first, short, position } = Astro.props;
     // Cloudflare's static hosting ignores Range requests, which Safari needs to stream video.
     // ponytail: load the whole file into memory. Fine under a few MB; use R2 for anything longer.
     const play = async () => {
-      if (!video.src) {
-        const ext = video.canPlayType('video/mp4; codecs="av01.0.09M.08"') === 'probably' ? 'av1.mp4' : 'h264.mp4';
+      if (video.src) return video.play();
+      // Some devices say they can play AV1 and then fail, so H.264 is always the second try.
+      const av1 = video.canPlayType('video/mp4; codecs="av01.0.09M.08"') === 'probably';
+      for (const ext of av1 ? ['av1.mp4', 'h264.mp4'] : ['h264.mp4']) {
         const response = await fetch(`${video.dataset.src}.${ext}`);
-        if (!response.ok) return;
+        if (!response.ok) continue;
         video.src = URL.createObjectURL(await response.blob());
+        try {
+          return await video.play();
+        } catch (error) {
+          if ((error as DOMException).name !== 'NotSupportedError') throw error;
+          video.removeAttribute('src');
+        }
       }
-      await video.play();
     };
     const tryPlay = () => play().catch(() => {}); // offline or autoplay refused: the still and the button stay
-    video.addEventListener('playing', () => video.classList.add('on'));
-    video.addEventListener('play', () => { button.textContent = 'Pause video'; });
+    video.addEventListener('playing', () => { video.classList.add('on'); button.textContent = 'Pause video'; });
     video.addEventListener('pause', () => { button.textContent = 'Play video'; });
     button.addEventListener('click', () => (video.paused ? tryPlay() : video.pause()));
     button.hidden = false;
