@@ -2,13 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import Panel from '../../components/Panel.astro';
 import PostCards from '../../components/PostCards.astro';
-import hero from '../../images/midwest.jpg';
+import hero from '../../images/seoul.jpg';
 import { getPosts } from '../../posts';
 import { TITLE, DESCRIPTION } from '../../site';
 const posts = await getPosts();
 ---
 <Base title="Blog" description={DESCRIPTION}>
-  <Panel image={hero} first short={posts.length > 0} position="50% 20%">
+  <Panel image={hero} first short={posts.length > 0} position="62% 50%">
     <h1>{TITLE}</h1>
     {posts.length === 0 && (
       <p>The first post is on its way.</p>

@@ -1,13 +1,41 @@
 ---
 import { Picture } from 'astro:assets';
-interface Props { image?: ImageMetadata; first?: boolean; short?: boolean; position?: string }
-const { image, first, short, position } = Astro.props;
+interface Props { image?: ImageMetadata; video?: string; first?: boolean; short?: boolean; position?: string }
+const { image, video, first, short, position } = Astro.props;
 ---
-<section class:list={['panel', { settle: first, short, plain: !image && !first }]}>
+<section class:list={['panel', { settle: first && !video, short, plain: !image && !first }]}>
   {image && (
     <Picture src={image} alt="" formats={['avif']} fallbackFormat="jpg" quality={50}
-      widths={[960, 1600, 2400, 3200]} sizes="max(100vw, 150vh)" style={{ objectPosition: position }}
+      widths={[960, 1600, 2400, 3200].filter((w) => w <= image.width)} sizes="max(100vw, 150vh)" style={{ objectPosition: position }}
       loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} />
+  )}
+  {video && (
+    <video data-src={video} muted loop playsinline aria-hidden="true" tabindex="-1" style={{ objectPosition: position }}></video>
+    <button class="motion" type="button" hidden>Play video</button>
   )}
   <slot />
 </section>
+{video && (
+  <script>
+    // The still is the default. Visitors who asked for less motion or data start the video themselves.
+    const video = document.querySelector<HTMLVideoElement>('.panel video')!;
+    const button = document.querySelector<HTMLButtonElement>('.motion')!;
+    const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    const play = () => {
+      if (!video.children.length) {
+        for (const [ext, type] of [['av1.mp4', 'video/mp4; codecs="av01.0.09M.08"'], ['h264.mp4', 'video/mp4']]) {
+          const source = document.createElement('source');
+          source.src = `${video.dataset.src}.${ext}`; source.type = type;
+          video.append(source);
+        }
+      }
+      video.play().catch(() => {}); // autoplay refused: the still and the button stay
+    };
+    video.addEventListener('playing', () => video.classList.add('on'));
+    video.addEventListener('play', () => { button.textContent = 'Pause video'; });
+    video.addEventListener('pause', () => { button.textContent = 'Play video'; });
+    button.addEventListener('click', () => (video.paused ? play() : video.pause()));
+    button.hidden = false;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData) play();
+  </script>
+)}

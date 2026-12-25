@@ -3,13 +3,13 @@ import Base from '../layouts/Base.astro';
 import Panel from '../components/Panel.astro';
 import PostCards from '../components/PostCards.astro';
 import Projects from '../components/Projects.astro';
-import hero from '../images/seoul.jpg';
+import hero from '../images/europe.jpg';
 import { getPosts } from '../posts';
 import { TITLE, DESCRIPTION } from '../site';
 const posts = (await getPosts()).slice(0, 5);
 ---
 <Base description={DESCRIPTION}>
-  <Panel image={hero} first position="62% 50%">
+  <Panel image={hero} video="/video/europe" first position="60% 50%">
     <h1>{TITLE}</h1>
     <div class="buttons">
       {posts[0]

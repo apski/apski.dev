@@ -32,7 +32,7 @@ Add a file to `src/content/projects/`. Set `image` to give it a full-screen phot
 
 ## Credits
 
-Photos are from NASA: Seoul (iss062e082060), sunrise over Southeast Asia (iss071e604388), the US Midwest (iss029e012564) and the Moon from Artemis II (art002e009283). The typeface is D-DIN by Datto, under the SIL Open Font License.
+Photos and video are from NASA: Seoul (iss062e082060), sunrise over Southeast Asia (iss071e604388), western Europe at night (time-lapse, ISS, 14 April 2012) and the Moon from Artemis II (art002e009283). The typeface is D-DIN by Datto, under the SIL Open Font License.
 
 ## For LLMs
 
