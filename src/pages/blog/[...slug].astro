@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Date from '../../components/Date.astro';
+import Img from '../../components/Img.astro';
+import { getPosts } from '../../posts';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const editUrl = `https://github.com/apski/apski.dev/edit/main/${post.filePath}`;
+---
+<Base title={post.data.title} description={post.data.description} type="article">
+  <article>
+    <h1>{post.data.title}</h1>
+    <Date date={post.data.date} />
+    <Content components={{ img: Img }} />
+  </article>
+  <p><a href={editUrl}>Suggest an edit on GitHub</a></p>
+</Base>

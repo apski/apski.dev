@@ -1,0 +1,46 @@
+/* Blue ink on white paper; red pen for links. Night: the same page inverted. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #0c1238);
+  --ink: light-dark(#17206b, #dfe4ff);
+  --faded: light-dark(#5a6295, #9ca6dc);
+  --rule: light-dark(#d5daf0, #2a3370);
+  --pen: light-dark(#c4122f, #ff8d98);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.1875rem/1.6 'Iowan Old Style', 'Palatino Linotype', Palatino, 'URW Palladio L', P052, serif;
+  overflow-wrap: break-word;
+}
+a { color: var(--pen); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2.25rem; margin: 0 0 0.5rem; letter-spacing: -0.015em; }
+h2 { font-size: 1.5rem; margin: 2.75rem 0 0.75rem; }
+h3 { font-size: 1.1875rem; margin: 2rem 0 0.5rem; }
+time, .faded { color: var(--faded); }
+header { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 4rem; }
+header a { color: inherit; text-decoration: none; padding: 0.4rem 0; }
+header a:hover, header [aria-current] { text-decoration: underline; }
+header a:first-child { font-weight: 700; margin-right: auto; }
+footer { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 1rem; }
+footer a { margin-right: 1.25rem; }
+.statement { font-size: clamp(2.25rem, 9vw, 3.75rem); line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { margin-bottom: 1.5rem; }
+.list p { margin: 0.15rem 0 0; }
+.list .title { font-weight: 700; }
+article img, article video, article iframe { display: block; width: 100%; height: auto; margin: 2rem 0; }
+article iframe { aspect-ratio: 16 / 9; border: 0; }
+article time { display: block; margin-bottom: 2.5rem; }
+blockquote { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 3px solid var(--rule); }
+pre { padding: 1rem; overflow-x: auto; font-size: 0.875rem; line-height: 1.5; border: 1px solid var(--rule); }
+code { font-size: 0.875em; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getPosts } from '../posts';
+const posts = (await getPosts()).slice(0, 5);
+---
+<Base description="apski writes about AI and how to navigate it, and builds software.">
+  <h1 class="statement">Thoughts on AI and how to navigate it.</h1>
+  <p>I'm apski. I build software and write about what AI is changing.</p>
+  {posts.length > 0 && <><h2>Latest posts</h2><PostList posts={posts} /></>}
+  <h2>Projects</h2>
+  <ProjectList />
+</Base>

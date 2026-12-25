@@ -1,0 +1,8 @@
+---
+// Replaces markdown images in .mdx posts: local files become AVIF with a WebP fallback.
+import { Picture } from 'astro:assets';
+const { src, alt = '', ...rest } = Astro.props;
+---
+{typeof src === 'string'
+  ? <img src={src} alt={alt} loading="lazy" {...rest} />
+  : <Picture src={src} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[640, 1280]} sizes="(max-width: 40rem) 100vw, 40rem" {...rest} />}

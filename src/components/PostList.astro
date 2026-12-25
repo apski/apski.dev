@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Date from './Date.astro';
+interface Props { posts: CollectionEntry<'blog'>[] }
+---
+<ul class="list">
+  {Astro.props.posts.map((post) => (
+    <li>
+      <a class="title" href={`/blog/${post.id}/`}>{post.data.title}</a>
+      <p>{post.data.description}</p>
+      <Date date={post.data.date} />
+    </li>
+  ))}
+</ul>
