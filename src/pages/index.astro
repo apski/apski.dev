@@ -1,14 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
 import PostList from '../components/PostList.astro';
-import ProjectList from '../components/ProjectList.astro';
+import Projects from '../components/Projects.astro';
+import hero from '../images/seoul.jpg';
 import { getPosts } from '../posts';
+import { TITLE, DESCRIPTION } from '../site';
 const posts = (await getPosts()).slice(0, 5);
 ---
-<Base description="apski writes about AI and how to navigate it, and builds software.">
-  <h1 class="statement">Thoughts on AI and how to navigate it.</h1>
-  <p>I'm apski. I build software and write about what AI is changing.</p>
-  {posts.length > 0 && <><h2>Latest posts</h2><PostList posts={posts} /></>}
-  <h2>Projects</h2>
-  <ProjectList />
+<Base description={DESCRIPTION}>
+  <Panel image={hero} first position="62% 50%">
+    <h1>{TITLE}</h1>
+    <div class="buttons">
+      {posts[0]
+        ? <a class="button" href={`/blog/${posts[0].id}/`}>Read the latest post</a>
+        : <a class="button" href="/rss.xml">Follow by RSS</a>}
+    </div>
+  </Panel>
+  {posts.length > 0 && <PostList posts={posts} />}
+  <Projects />
 </Base>

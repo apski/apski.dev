@@ -7,6 +7,6 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   build: { inlineStylesheets: 'always' },
   markdown: {
-    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: 'light-dark()' },
+    shikiConfig: { theme: 'github-dark' },
   },
 });

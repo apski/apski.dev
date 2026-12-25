@@ -1,0 +1,13 @@
+---
+import { Picture } from 'astro:assets';
+interface Props { image?: ImageMetadata; first?: boolean; short?: boolean; position?: string }
+const { image, first, short, position } = Astro.props;
+---
+<section class:list={['panel', { settle: first, short, plain: !image && !first }]}>
+  {image && (
+    <Picture src={image} alt="" formats={['avif']} fallbackFormat="jpg" quality={50}
+      widths={[960, 1600, 2400, 3200]} sizes="max(100vw, 150vh)" style={{ objectPosition: position }}
+      loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} />
+  )}
+  <slot />
+</section>

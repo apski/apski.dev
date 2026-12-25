@@ -15,6 +15,7 @@ Add `src/content/blog/my-post.md`. The filename becomes the URL.
     title: My post
     description: One sentence, shown in lists and search results.
     date: 2026-12-25
+    cover: ../../images/photo.jpg   # optional: full-width photo behind the title
     draft: true   # optional: visible in `npm run dev`, left out of the live site
     ---
 
@@ -27,7 +28,11 @@ This repo is public, so a pushed `draft: true` post is still readable on GitHub.
 
 ## Add a project
 
-Add a file to `src/content/projects/`.
+Add a file to `src/content/projects/`. Set `image` to give it a full-screen photo.
+
+## Credits
+
+Photos are from NASA: Seoul (iss062e082060), the US Midwest (iss029e012564) and the Moon from Artemis II (art002e009283). The typeface is D-DIN by Datto, under the SIL Open Font License.
 
 ## Contribute
 

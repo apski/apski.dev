@@ -2,7 +2,9 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Date from '../../components/Date.astro';
+import Panel from '../../components/Panel.astro';
 import Img from '../../components/Img.astro';
+import fallback from '../../images/seoul.jpg';
 import { getPosts } from '../../posts';
 
 export async function getStaticPaths() {
@@ -12,11 +14,15 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const editUrl = `https://github.com/apski/apski.dev/edit/main/${post.filePath}`;
 ---
-<Base title={post.data.title} description={post.data.description} type="article">
+<Base title={post.data.title} description={post.data.description} type="article" image={post.data.cover}>
   <article>
-    <h1>{post.data.title}</h1>
-    <Date date={post.data.date} />
+    <Panel image={post.data.cover ?? fallback} first short>
+      <h1>{post.data.title}</h1>
+      <p><Date date={post.data.date} /></p>
+    </Panel>
+    <div class="prose">
     <Content components={{ img: Img }} />
+      <p><a href={editUrl}>Suggest an edit on GitHub</a></p>
+    </div>
   </article>
-  <p><a href={editUrl}>Suggest an edit on GitHub</a></p>
 </Base>

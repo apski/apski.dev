@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+import hero from '../images/moon.jpg';
 ---
 <Base title="Page not found" description="Page not found.">
-  <h1>Page not found</h1>
-  <p>There's nothing at this address. Try the <a href="/blog/">blog</a>.</p>
+  <Panel image={hero} first position="70% 50%">
+    <h1>Page not found</h1>
+    <div class="buttons"><a class="button" href="/">Go to the homepage</a></div>
+  </Panel>
 </Base>

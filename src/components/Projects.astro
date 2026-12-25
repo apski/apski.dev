@@ -1,0 +1,16 @@
+---
+import Panel from './Panel.astro';
+import { getProjects } from '../posts';
+interface Props { first?: boolean }
+const projects = await getProjects();
+---
+{projects.map(({ data }, i) => (
+  <Panel image={data.image} first={Astro.props.first && i === 0} position="70% 50%">
+    <h2>{data.title}</h2>
+    <p>{data.description}</p>
+    <div class="buttons">
+      {data.url && <a class="button" href={data.url}>Visit {data.title}</a>}
+      {data.repo && <a class="button ghost" href={data.repo}>Source code</a>}
+    </div>
+  </Panel>
+))}
