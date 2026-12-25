@@ -21,21 +21,23 @@ const { image, video, first, short, position } = Astro.props;
     const video = document.querySelector<HTMLVideoElement>('.panel video')!;
     const button = document.querySelector<HTMLButtonElement>('.motion')!;
     const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-    const play = () => {
-      if (!video.children.length) {
-        for (const [ext, type] of [['av1.mp4', 'video/mp4; codecs="av01.0.09M.08"'], ['h264.mp4', 'video/mp4']]) {
-          const source = document.createElement('source');
-          source.src = `${video.dataset.src}.${ext}`; source.type = type;
-          video.append(source);
-        }
+    // Cloudflare's static hosting ignores Range requests, which Safari needs to stream video.
+    // ponytail: load the whole file into memory. Fine under a few MB; use R2 for anything longer.
+    const play = async () => {
+      if (!video.src) {
+        const ext = video.canPlayType('video/mp4; codecs="av01.0.09M.08"') === 'probably' ? 'av1.mp4' : 'h264.mp4';
+        const response = await fetch(`${video.dataset.src}.${ext}`);
+        if (!response.ok) return;
+        video.src = URL.createObjectURL(await response.blob());
       }
-      video.play().catch(() => {}); // autoplay refused: the still and the button stay
+      await video.play();
     };
+    const tryPlay = () => play().catch(() => {}); // offline or autoplay refused: the still and the button stay
     video.addEventListener('playing', () => video.classList.add('on'));
     video.addEventListener('play', () => { button.textContent = 'Pause video'; });
     video.addEventListener('pause', () => { button.textContent = 'Play video'; });
-    button.addEventListener('click', () => (video.paused ? play() : video.pause()));
+    button.addEventListener('click', () => (video.paused ? tryPlay() : video.pause()));
     button.hidden = false;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData) play();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData) tryPlay();
   </script>
 )}
