@@ -8,7 +8,7 @@ we are pattern-seeking mammals. which is why LLMs have mogged our collective min
 
 one could argue that what sets us apart is our souls or whatever you call the emergent experience of all the electrical signals in our brains.
 
-i’m not going to dumb things down in this series. if you don’t understand a reference it’s your duty to look it up.
+i won’t stop to explain every reference in this series. if one is new to you, look it up. that’s half the fun.
 
 the LLMs and agents claim they’re thinking and reasoning. but my argument is that if AI is coming after what supposedly or apparently makes us special then we’d better hone and sharpen our swords for the inevitable war coming our way. one that some would argue is already underway.
 
