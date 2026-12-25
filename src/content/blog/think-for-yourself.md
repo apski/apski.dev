@@ -18,9 +18,9 @@ we have to learn and get really good at thinking. not bc an AI won’t be able t
 
 too many are lazy and don’t think about things, adopt whatever viewpoint is promulgated on tv and social media.
 
-> Well guess what? I made him up. You really are your father’s children. Think for yourselves, don’t be sheep.
+> Ohh!! The TV froze! Now what do I think?!
 >
-> <cite>Rick Sanchez, Rick and Morty, “A Rickle in Time”</cite>
+> <cite>a neighbor in Rick and Morty, “A Ricker Runs Through It”</cite>
 
 think for yourself the saying goes. bc it’s good for you. helps you make better decisions and choices and bc it’s part of the human experience. to fully engage your mind and figure out how to be in the world.
 
