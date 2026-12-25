@@ -5,7 +5,6 @@ interface Props { title?: string; description: string; type?: 'website' | 'artic
 const { title, description, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | apski` : 'apski';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 const nav = [['/blog/', 'Blog'], ['/projects/', 'Projects']];
 ---
 <!doctype html>
@@ -24,9 +23,9 @@ const nav = [['/blog/', 'Blog'], ['/projects/', 'Projects']];
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
-    {analyticsToken && (
-      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>
+    {import.meta.env.PROD && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "21eb39539ea444b78825cab292de7970"}'></script>
     )}
   </head>
   <body>
